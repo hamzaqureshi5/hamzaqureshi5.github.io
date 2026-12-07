@@ -17,6 +17,8 @@
     "Milestone": "project-yellow"
   };
 
+  var LLVM_COMMUNITY_VISIBLE = 5;
+
   var LLVM_COMMUNITY_TITLE = '<img src="posts/images/MLIR.png" alt="MLIR logo" width="17px"/> <img src="posts/images/LLVM.png" alt="LLVM logo" width="17px"/> Being Part of the MLIR/LLVM Community';
 
   renderSummary("oss-summary-container", D.openSourceSummary);
@@ -28,7 +30,7 @@
     var el = document.getElementById("index-oss-container");
     if (!el) return;
     var rows = (D.openSourceSummary || []).filter(function (r) { return r.project === "llvm-project"; });
-    el.innerHTML = renderGroupCard(LLVM_COMMUNITY_TITLE, projectItems(D.openSourcePapersRFCsTalks, "llvm-project"), summaryLine(rows[0]));
+    el.innerHTML = renderGroupCard(LLVM_COMMUNITY_TITLE, projectItems(D.openSourcePapersRFCsTalks, "llvm-project"), summaryLine(rows[0]), LLVM_COMMUNITY_VISIBLE);
   }
 
   function projectItems(items, project) {
@@ -37,18 +39,32 @@
     });
   }
 
-  function renderGroupCard(title, items, intro) {
+  function renderGroupCard(title, items, intro, visible) {
     if (!items.length) return "";
+    var labeled = items.every(function (it) { return it.type; });
+    var listClass = labeled ? "oss-list oss-list-labeled" : "oss-list";
     var html =
       '<article class="post-block" style="margin-bottom: 1rem;">\n' +
       '  <div class="post-inner">\n' +
       (title ? '    <div class="post-title">' + title + "</div>\n" : "") +
       (intro || "") +
-      '    <ul class="oss-list">\n';
-    for (var i = 0; i < items.length; i++) {
+      '    <ul class="' + listClass + '">\n';
+    var shown = visible && items.length > visible ? visible : items.length;
+    for (var i = 0; i < shown; i++) {
       html += renderListItem(items[i]);
     }
-    return html + "    </ul>\n  </div>\n</article>\n";
+    html += "    </ul>\n";
+    if (shown < items.length) {
+      html +=
+        '    <details class="collapsible">\n' +
+        "      <summary>Show " + (items.length - shown) + " more</summary>\n" +
+        '      <ul class="' + listClass + '">\n';
+      for (var j = shown; j < items.length; j++) {
+        html += renderListItem(items[j]);
+      }
+      html += "      </ul>\n    </details>\n";
+    }
+    return html + "  </div>\n</article>\n";
   }
 
   function renderSummary(id, rows) {
@@ -109,11 +125,13 @@
       for (var g = 0; g < groups.length; g++) {
         var title = groups[g].title;
         var intro = "";
+        var visible;
         if (g === 0 && rows[i].project === "llvm-project") {
           title = LLVM_COMMUNITY_TITLE;
           intro = summaryLine(rows[i]);
+          visible = LLVM_COMMUNITY_VISIBLE;
         }
-        section += renderGroupCard(title, projectItems(groups[g].items, rows[i].project), intro);
+        section += renderGroupCard(title, projectItems(groups[g].items, rows[i].project), intro, visible);
       }
       if (section) html += "<h1>" + rows[i].name + "</h1>\n" + section;
     }

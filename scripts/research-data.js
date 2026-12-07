@@ -1541,15 +1541,23 @@ var RESEARCH_DATA = {
   ],
 
   openSourceSummary: [
-    { name: "MLIR/LLVM", repo: "llvm/llvm-project", project: "llvm-project", prs: 66, merged: 54, reviews: 235, issues: 12 },
+    { name: "MLIR/LLVM", repo: "llvm/llvm-project", project: "llvm-project", prs: 70, merged: 59, reviews: 255, issues: 12 },
     { name: "IREE", repo: "iree-org/iree", project: "iree", prs: 7, merged: 6, reviews: 7, issues: 8 },
-    { name: "Source Matching and Rewriting", repo: "PGL-SMR/Source-Matching-and-Rewriting", project: "source-matching", prs: 30, merged: 29, reviews: 7, issues: 0 },
+    { name: "Source Matching and Rewriting", repo: "PGL-SMR/Source-Matching-and-Rewriting", project: "source-matching", prs: 32, merged: 31, reviews: 7, issues: 0 },
     { name: "LLVM Lighthouse", repo: "llvm/lighthouse", project: "lighthouse", prs: 2, merged: 1, reviews: 0, issues: 0 },
     { name: "Rust", repo: "rust-lang/rust", project: "rustc", prs: 4, merged: 2, reviews: 2, issues: 1 },
     { name: "rustworkx", repo: "Qiskit/rustworkx", project: "rustworkx", prs: 1, merged: 1, reviews: 0, issues: 1 }
   ],
 
   openSourcePapersRFCsTalks: [
+    {
+      title: "[RFC] A helper script to inspect the output of a single function in a lit test",
+      url: "https://discourse.llvm.org/t/rfc-a-helper-script-to-inspect-the-output-of-a-single-function-in-a-lit-test/93098",
+      desc: "LLVM Discourse, MLIR",
+      type: "RFC",
+      date: "2026/12/06",
+      project: "llvm-project"
+    },
     {
       title: "Co-maintainer of the MLIR Vector dialect",
       url: "https://github.com/llvm/llvm-project/pull/245162",

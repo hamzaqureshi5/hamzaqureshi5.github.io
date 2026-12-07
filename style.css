@@ -11,7 +11,7 @@
     --post-foot-color  : rgb(110 , 110 , 110 );
     --post-title-color : rgb(0   , 0   , 0   );
     --table-back-color : rgb(250 , 250 , 250 );
-    --text-font-size   : 16px;
+    --text-font-size   : 1rem;
     --hl-color        : rgb(255 , 230 , 120 );
     --pinned-post-bg      : rgb(232, 245, 233);
     --pub-bg              : rgb(227, 242, 253);
@@ -45,7 +45,7 @@ body.dark-mode {
     --post-foot-color  : rgb(150 , 150 , 150 );
     --post-title-color : rgb(255 , 255 , 255 );
     --table-back-color : rgb(40  , 40  , 40  );
-    --text-font-size   : 16px;
+    --text-font-size   : 1rem;
     --hl-color        : rgb(100 , 80  , 30  );
     --pinned-post-bg      : rgb(56 , 81 , 57 );
     --pub-bg              : rgb(42 , 63 , 83 );
@@ -70,6 +70,7 @@ body.dark-mode {
 }
 
 html {
+    font-size: 15px;
     overflow-x: hidden;
     max-width: 100vw;
 }
@@ -226,7 +227,7 @@ body.dark-mode .footer-contacts img {
 }
 
 .header-item {
-    font-size: 20px;
+    font-size: 1.25rem;
 }
 
 .footer {
@@ -236,14 +237,14 @@ body.dark-mode .footer-contacts img {
 }
 
 .title {
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 .theme-button {
     border: none;
     background: transparent;
     cursor: pointer;
-    font-size: 26px;
+    font-size: 1.625rem;
 }
 
 .cite {
@@ -279,22 +280,22 @@ a.cite:hover {
 }
 
 h1 {
-    font-size: 24px;
+    font-size: 1.5rem;
     color: var(--header-color);
 }
 
 h2 {
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--header-color);
 }
 
 h3 {
-    font-size: 20px;
+    font-size: 1.25rem;
     color: var(--text-color);
 }
 
 h4 {
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--text-color);
 }
 
@@ -394,7 +395,7 @@ tr:nth-child(even) {
 
 .post-title {
     color: var(--post-title-color);
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 0.3rem;
 }
@@ -408,7 +409,7 @@ tr:nth-child(even) {
     border-radius: 10px;
     background-color: rgba(128, 128, 128, 0.1);
     color: var(--post-foot-color);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
@@ -421,7 +422,7 @@ tr:nth-child(even) {
     border-radius: 10px;
     background-color: rgba(200, 60, 60, 0.1);
     color: rgb(200, 60, 60);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     text-decoration: none;
 }
@@ -432,7 +433,7 @@ tr:nth-child(even) {
     margin-left: 0.5rem;
     padding: 0.1rem 0.5rem;
     border-radius: 10px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
 }
 
@@ -484,7 +485,7 @@ tr:nth-child(even) {
     margin-left: 0.2rem;
     padding: 0.1rem 0.5rem;
     border-radius: 10px;
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     text-decoration: none;
 }
@@ -847,6 +848,11 @@ blockquote {
 
 .oss-list li {
     margin-bottom: 0.25rem;
+}
+
+.oss-list-labeled {
+    list-style: none;
+    padding-left: 0;
 }
 
 .oss-date {
