@@ -1,171 +1,110 @@
 (function () {
-  var D = RESEARCH_DATA;
-
-  var PROJECT_BADGES = {
-    "llvm-project": "project-blue",
-    "lighthouse": "project-blue",
-    "iree": "project-teal",
-    "rustc": "project-orange",
-    "rustworkx": "project-purple",
-    "source-matching": "project-red"
+  // Display names and badge colours for known repos; anything else falls back to the repo name.
+  var PROJECTS = {
+    "llvm/llvm-project": { name: "MLIR/LLVM", badge: "project-blue" },
+    "triton-lang/triton": { name: "Triton", badge: "project-purple" },
+    "apache/tvm": { name: "Apache TVM", badge: "project-teal" },
+    "openxla/stablehlo": { name: "StableHLO", badge: "project-yellow" }
   };
+  var VISIBLE = 10;
+  var U = OSS_USER;
 
-  var TYPE_BADGES = {
-    "RFC": "project-teal",
-    "Paper": "project-orange",
-    "Event": "project-blue",
-    "Milestone": "project-yellow"
-  };
-
-  var LLVM_COMMUNITY_VISIBLE = 5;
-
-  var LLVM_COMMUNITY_TITLE = '<img src="posts/images/MLIR.png" alt="MLIR logo" width="17px"/> <img src="posts/images/LLVM.png" alt="LLVM logo" width="17px"/> Being Part of the MLIR/LLVM Community';
-
-  renderSummary("oss-summary-container", D.openSourceSummary);
-  renderIndex();
-  renderProjects(D.openSourceSummary);
-  renderPersonalProjects();
-
-  function renderIndex() {
-    var el = document.getElementById("index-oss-container");
-    if (!el) return;
-    var rows = (D.openSourceSummary || []).filter(function (r) { return r.project === "llvm-project"; });
-    el.innerHTML = renderGroupCard(LLVM_COMMUNITY_TITLE, projectItems(D.openSourcePapersRFCsTalks, "llvm-project"), summaryLine(rows[0]), LLVM_COMMUNITY_VISIBLE);
+  function info(repo) {
+    return PROJECTS[repo] || { name: repo, badge: "project-gray" };
   }
 
-  function projectItems(items, project) {
-    return (items || []).filter(function (it) {
-      return it.project === project && !it.hidden;
-    });
-  }
+  // Group PRs by repo; known projects in the order listed above, others after by merged count.
+  var ORDER = Object.keys(PROJECTS);
+  function rank(repo) { var i = ORDER.indexOf(repo); return i < 0 ? ORDER.length : i; }
+  var byRepo = {};
+  OSS_PRS.forEach(function (p) { (byRepo[p.repo] = byRepo[p.repo] || []).push(p); });
+  var rows = Object.keys(byRepo).map(function (repo) {
+    var prs = byRepo[repo];
+    return {
+      repo: repo, prs: prs, total: prs.length,
+      merged: prs.filter(function (p) { return p.state === "merged"; }).length,
+      open: prs.filter(function (p) { return p.state === "open"; }).length
+    };
+  }).sort(function (a, b) { return (rank(a.repo) - rank(b.repo)) || (b.merged - a.merged) || (b.total - a.total); });
 
-  function renderGroupCard(title, items, intro, visible) {
-    if (!items.length) return "";
-    var labeled = items.every(function (it) { return it.type; });
-    var listClass = labeled ? "oss-list oss-list-labeled" : "oss-list";
-    var html =
-      '<article class="post-block" style="margin-bottom: 1rem;">\n' +
-      '  <div class="post-inner">\n' +
-      (title ? '    <div class="post-title">' + title + "</div>\n" : "") +
-      (intro || "") +
-      '    <ul class="' + listClass + '">\n';
-    var shown = visible && items.length > visible ? visible : items.length;
-    for (var i = 0; i < shown; i++) {
-      html += renderListItem(items[i]);
-    }
-    html += "    </ul>\n";
-    if (shown < items.length) {
-      html +=
-        '    <details class="collapsible">\n' +
-        "      <summary>Show " + (items.length - shown) + " more</summary>\n" +
-        '      <ul class="' + listClass + '">\n';
-      for (var j = shown; j < items.length; j++) {
-        html += renderListItem(items[j]);
-      }
-      html += "      </ul>\n    </details>\n";
-    }
-    return html + "  </div>\n</article>\n";
+  function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
-
-  function renderSummary(id, rows) {
-    var el = document.getElementById(id);
-    if (!el || !rows || !rows.length) return;
-    el.innerHTML = summaryTable(rows);
+  function codeTitles(s) {
+    return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
   }
-
   function countLink(n, label, href) {
     if (!n) return "&ndash;";
-    return '<a href="' + href + '"><strong>' + n + "</strong> " + label + "</a>";
+    return '<a href="' + href + '"><strong>' + n + "</strong> " + (n === 1 ? label.replace(/s$/, "") : label) + "</a>";
   }
-
-  function statLinks(r) {
+  function prStats(r) {
     var base = "https://github.com/" + r.repo;
-    return [
-      countLink(r.prs, "PRs", base + "/pulls?q=is:pr+author:FedericoBruzzone"),
-      countLink(r.reviews, "reviews", base + "/pulls?q=is:pr+reviewed-by:FedericoBruzzone+-author:FedericoBruzzone"),
-      countLink(r.issues, "issues", base + "/issues?q=is:issue+author:FedericoBruzzone")
-    ];
+    var prs = countLink(r.total, "PRs", base + "/pulls?q=is:pr+author:" + U);
+    var extra = [];
+    if (r.merged) extra.push("<strong>" + r.merged + "</strong> merged");
+    if (r.open) extra.push("<strong>" + r.open + "</strong> open");
+    if (extra.length) prs += " (" + extra.join(", ") + ")";
+    return prs;
+  }
+  function projectBadge(r) {
+    var p = info(r.repo);
+    return '<a href="https://github.com/' + r.repo + '" style="text-decoration:none;"><span class="project-badge ' +
+      p.badge + '">' + p.name + "</span></a>";
   }
 
-  function summaryLine(r) {
-    return '    <div class="oss-stats">' + statLinks(r).join(" &middot; ") + "</div>\n";
+  function summaryTable(rs) {
+    var tot = { total: 0, merged: 0 };
+    var html = '<table class="post-table">\n<thead><tr><th>Project</th><th>Pull requests</th></tr></thead>\n<tbody>\n';
+    rs.forEach(function (r) {
+      tot.total += r.total; tot.merged += r.merged;
+      html += "<tr><td>" + projectBadge(r) + "</td><td>" + prStats(r) + "</td></tr>\n";
+    });
+    html += "<tr><td><strong>Total</strong></td><td><strong>" + tot.total + "</strong> PRs (<strong>" + tot.merged +
+      "</strong> merged)</td></tr>\n";
+    return html + "</tbody>\n</table>\n";
   }
 
-  function summaryTable(rows) {
-    var html =
-      '<table class="post-table">\n' +
-      "  <thead><tr><th>Project</th><th>Pull requests</th><th>Reviews</th><th>Issues</th></tr></thead>\n" +
-      "  <tbody>\n";
-    for (var i = 0; i < rows.length; i++) {
-      var r = rows[i];
-      var cls = "project-badge " + (PROJECT_BADGES[r.project] || "project-gray");
-      var stats = statLinks(r);
-      if (r.prs && r.merged !== r.prs) stats[0] += " (<strong>" + r.merged + "</strong> merged)";
-      html +=
-        "    <tr>" +
-        '<td><a href="https://github.com/' + r.repo + '" style="text-decoration:none;"><span class="' + cls + '">' + r.name + "</span></a></td>" +
-        "<td>" + stats[0] + "</td><td>" + stats[1] + "</td><td>" + stats[2] + "</td>" +
-        "</tr>\n";
+  function listItem(p) {
+    return '  <li><strong><a href="' + p.url + '" style="text-decoration:none;">' + codeTitles(p.title) +
+      '</a></strong> &middot; <span class="oss-date">' + p.date + "</span></li>\n";
+  }
+
+  function prCard(r, visible) {
+    var shown = visible && r.prs.length > visible ? visible : r.prs.length;
+    var html = '<article class="post-block" style="margin-bottom: 1rem;">\n<div class="post-inner">\n' +
+      '<div class="post-title">Pull Requests</div>\n' +
+      '<div class="oss-stats">' + prStats(r) + "</div>\n" +
+      '<ul class="oss-list">\n';
+    for (var i = 0; i < shown; i++) html += listItem(r.prs[i]);
+    html += "</ul>\n";
+    if (shown < r.prs.length) {
+      html += '<details class="collapsible">\n<summary>Show ' + (r.prs.length - shown) + ' more</summary>\n<ul class="oss-list">\n';
+      for (var j = shown; j < r.prs.length; j++) html += listItem(r.prs[j]);
+      html += "</ul>\n</details>\n";
     }
-    return html + "  </tbody>\n</table>\n";
+    return html + "</div>\n</article>\n";
   }
 
-  function renderProjects(rows) {
-    var el = document.getElementById("oss-contributions-container");
-    if (!el || !rows || !rows.length) return;
+  var summaryEl = document.getElementById("oss-summary-container");
+  if (summaryEl) summaryEl.innerHTML = summaryTable(rows);
 
-    var groups = [
-      { title: "Papers, RFCs, Talks, and Events", items: D.openSourcePapersRFCsTalks },
-      { title: "Pull Requests", items: D.openSourceContributions }
-    ];
-
-    var html = "";
-    for (var i = 0; i < rows.length; i++) {
-      var section = "";
-      for (var g = 0; g < groups.length; g++) {
-        var title = groups[g].title;
-        var intro = "";
-        var visible;
-        if (g === 0 && rows[i].project === "llvm-project") {
-          title = LLVM_COMMUNITY_TITLE;
-          intro = summaryLine(rows[i]);
-          visible = LLVM_COMMUNITY_VISIBLE;
-        }
-        section += renderGroupCard(title, projectItems(groups[g].items, rows[i].project), intro, visible);
-      }
-      if (section) html += "<h1>" + rows[i].name + "</h1>\n" + section;
-    }
-    el.innerHTML = html;
+  var projectsEl = document.getElementById("oss-contributions-container");
+  if (projectsEl) {
+    projectsEl.innerHTML = rows.map(function (r) {
+      return '<h2 id="' + r.repo.replace(/[^a-z0-9]+/gi, "-") + '">' + info(r.repo).name + "</h2>\n" + prCard(r, VISIBLE);
+    }).join("");
   }
 
-  function renderListItem(item) {
-    var title = item.titleHtml || codeTitles(item.title);
-    var typeBadge = item.type
-      ? '<span class="project-badge ' + TYPE_BADGES[item.type] + '" style="margin: 0 0.5rem 0 0;">' + item.type + "</span>"
-      : "";
-    if (item.url) title = '<a href="' + item.url + '" style="text-decoration:none;">' + title + "</a>";
-    title = '<strong>' + title + "</strong>";
-    var revertedBadge = item.revertedBy
-      ? ' <a class="reverted-badge" href="' + item.revertedBy + '" title="This contribution has been reverted">reverted</a>'
-      : "";
-    var statusBadge = item.status ? ' <span class="status-badge">' + item.status + "</span>" : "";
-    var metaIssue = item.metaIssue
-      ? ' <a class="status-badge" href="' + item.metaIssue + '" title="Meta issue tracking this RFC" style="text-decoration:none;">#' + item.metaIssue.split("/").pop() + "</a>"
-      : "";
-    var rest = [];
-    if (item.desc) rest.push("<em>" + item.desc + "</em>");
-    rest.push('<span class="oss-date">' + item.date + "</span>");
-    return "  <li>" + typeBadge + title + revertedBadge + statusBadge + metaIssue + " &middot; " + rest.join(" &middot; ") + "</li>\n";
-  }
-
-  function codeTitles(s) {
-    return s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  }
-
-  function renderPersonalProjects() {
-    var el = document.getElementById("personal-projects-container");
-    if (!el) return;
-    var items = (D.personalProjects || []).filter(function (it) { return !it.hidden; });
-    el.innerHTML = renderGroupCard("", items);
+  // Home page: compact summary plus the most recent upstream compiler PRs.
+  var indexEl = document.getElementById("index-oss-container");
+  if (indexEl) {
+    var recent = OSS_PRS.slice(0, 6);
+    indexEl.innerHTML = summaryTable(rows) +
+      '<article class="post-block" style="margin-top: 1rem;">\n<div class="post-inner">\n' +
+      '<div class="post-title">Recent pull requests</div>\n<ul class="oss-list">\n' +
+      recent.map(function (p) {
+        return listItem(p).replace("<strong>", '<span class="project-badge ' + info(p.repo).badge + '" style="margin-right:0.4rem;">' + info(p.repo).name + "</span><strong>");
+      }).join("") +
+      '</ul>\n<p style="margin-bottom:0;"><a href="opensource.html">See all ' + OSS_PRS.length + " pull requests &rarr;</a></p>\n</div>\n</article>\n";
   }
 })();

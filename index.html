@@ -4,22 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hamza Qureshi — Compiler Engineer building high-performance ML inference systems with MLIR, LLVM, IREE and TVM.">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="prism.css">
-    <link rel="stylesheet" href="code.css">
-
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-    <link rel="manifest" href="/favicon/site.webmanifest">
-    <meta name="msapplication-TileColor" content="#da532c">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta name="theme-color" content="#ffffff">
 
-    <!-- RSS feed -->
-    <link rel="alternate" type="application/rss+xml" title="Federico Bruzzone — Feed" href="/feed.xml">
+    <title>Hamza Qureshi</title>
 
-    <title>Federico Bruzzone</title>
+    <style>
+        .section-card { margin-bottom: 1rem; }
+        .post-foot .right { float: right; }
+        .post-desc ul { margin: 0.4rem 0 0.4rem 0; padding-left: 1.2rem; }
+        .post-desc li { margin-bottom: 0.3rem; line-height: 1.5; }
+        .tags { margin-top: 0.4rem; }
+        .tags .project-badge { margin: 0 0.25rem 0.25rem 0; display: inline-block; }
+        .skills-table td:first-child { font-weight: 700; white-space: nowrap; padding-right: 1rem; vertical-align: top; }
+    </style>
 </head>
 
 <body>
@@ -27,120 +27,155 @@
     <div id="header"></div>
 
     <main>
-        <h1 style="text-align: center;">
-
-        </h1>
+        <br>
 
         <div class="about-card">
-                <img src="images/me_square.jpg" alt="Federico Bruzzone" class="profile-photo">
-                <div class="about-intro">
-                    <p>
-                    <!-- Welcome to my website. -->
+            <img src="https://github.com/hamzaqureshi5.png" alt="Hamza Qureshi" class="profile-photo">
+            <div class="about-intro">
+                <p>
                     <img id="theme-icon" width=16px height=16px src="icons/spark.svg"/>
-                    <!-- Old version:
-                        Hi folks!
-                        I'm Federico Bruzzone.
-                        Presently a PhD Candidate in Computer Science at the <a href="https://www.unimi.it/en">University of Milan</a>.
-                        I have a strong passion for (AI) <b>Compilers</b> and <b>Programming Languages</b>.
-                        I'm an active contributor to the <b>MLIR</b>, <b>LLVM</b>, and <b>IREE</b> ecosystems, with a strong interest in Rust.
-                        Outside of Computer Science, I'm a Sound Engineer and Music Composer.
-                        You can also check my <a href="https://github.com/FedericoBruzzone">GitHub</a>,
-                        the <a href="/post.html">Posts</a> section,
-                        my <a href="/opensource.html">Open Source</a> contributions, and
-                        the <a href="/research.html">Research</a> page. Free to download my <a href="/cv.pdf">CV</a>.
-                    -->
-                        Hi folks, <b>Fede</b> here!
-                        I'm a CS PhD Candidate <!-- at the ADAPT Lab (<a href="https://www.unimi.it/en">Università degli Studi di Milano</a>), under the supervision of Prof. <a href="https://cazzola.di.unimi.it/">W. Cazzola</a>. -->
-                        with a passion for (AI) <b>Compilers</b> and <b>Programming Languages</b>.
-                        I'm active in the <b>LLVM</b> community as a co-maintainer of the <b>MLIR</b> <i>Vector</i> dialect, and I'm a fan of IREE and Rust, too.
-                        Sound engineer and music composer on the side.
-                        Feel free to check out my <a href="https://github.com/FedericoBruzzone">GitHub profile</a>,
-                        the <a href="/post.html">Posts</a>, and
-                        the <a href="/research.html">Research</a> page, or grab my <a href="/cv.pdf">CV</a>.
-                        <a href="#contact-info" onclick="document.getElementById('contact-info').toggleAttribute('hidden'); return false;">Press me for contact info</a>.
-                        <!-- my <a href="/proposals.html">Research Proposals</a>, and  -->
-                    </p>
-
-            <div id="social-links"></div>
-
-            <div id="contact-info" hidden>
-            <div class="contacts-grid">
-                <div class="contacts-card">
-                    <table>
-                        <tr>
-                            <td colspan="2"><small>Resident in Magenta (MI), 20013, IT· b. 7th of March 2000</small></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>GitHub:</small></td>
-                            <td><a href="https://github.com/FedericoBruzzone">github.com/FedericoBruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>LLVM Discourse:</small></td>
-                            <td><a href="https://discourse.llvm.org/u/federicobruzzone/summary">@federicobruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Scholar:</small></td>
-                            <td><a href="https://scholar.google.com/citations?user=FedericoBruzzone">Federico Bruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Email:</small></td>
-                            <td><a href="mailto:federico.bruzzone.i@gmail.com">federico.bruzzone.i@gmail.com</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Email:</small></td>
-                            <td><a href="mailto:federico.bruzzone@unimi.it">federico.bruzzone@unimi.it</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Phone:</small></td>
-                            <td><a href="tel:+393917369214">+39 391 7369214</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Twitter:</small></td>
-                            <td><a href="https://x.com/fedebruzzone7">@fedebruzzone7</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>LinkedIn:</small></td>
-                            <td><a href="https://www.linkedin.com/in/federico-bruzzone/">in/federico-bruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Reddit:</small></td>
-                            <td><a href="https://www.reddit.com/user/FedericoBruzzone/">u/FedericoBruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Telegram:</small></td>
-                            <td><a href="https://t.me/federicobruzzone">@federicobruzzone</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>Discord:</small></td>
-                            <td><a href="https://discord.com/users/643466108891824142">federicobruzzone_</a></td>
-                        </tr>
-                        <tr>
-                            <td align="right"><small>ORCID:</small></td>
-                            <td><a href="https://orcid.org/0009-0004-6086-8810">0009-0004-6086-8810</a></td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-                </div>
+                    Hi, I'm <b>Hamza Qureshi</b>, a <b>Compiler Engineer</b> based in Islamabad, Pakistan,
+                    building high-performance inference systems across heterogeneous hardware.
+                    I work across the <b>TVM</b>, <b>IREE</b>, <b>MLIR</b> and <b>LLVM</b> stack, from graph-level
+                    and hardware-dependent optimization to MLIR dialect design, LLVM backends, and runtimes for custom accelerators.
+                    I'm hands-on with transformer and LLM deployment on GPU, FPGA and NPU, and I write C++17 and Python for performance-critical systems.
+                </p>
+                <p>
+                    Check out my <a href="https://github.com/hamzaqureshi5">GitHub</a>,
+                    connect on <a href="https://www.linkedin.com/in/hamzaqureshi5/">LinkedIn</a>,
+                    <a href="mailto:hamza7771.861@gmail.com">email me</a>, or grab my <a href="cv.pdf">CV</a>.
+                </p>
+                <div id="social-links"></div>
             </div>
         </div>
 
+        <h1>Skills</h1>
+        <div class="post-block">
+            <div class="post-inner">
+                <table class="skills-table">
+                    <tr><td>Languages</td><td>Python, C++17</td></tr>
+                    <tr><td>Compilers</td><td>LLVM, MLIR, TVM, IREE</td></tr>
+                    <tr><td>Frameworks</td><td>PyTorch, Transformers, TensorRT, vLLM, ONNX</td></tr>
+                    <tr><td>Hardware</td><td>NVIDIA Jetson AGX Thor, AMD/Xilinx Alveo U200 FPGA, custom NPUs</td></tr>
+                    <tr><td>Tools</td><td>Git, Linux, Clang/LLVM toolchain, Docker</td></tr>
+                </table>
+            </div>
+        </div>
 
+        <h1 id="experience">Experience</h1>
+
+        <article class="post-block section-card pub-post-theme">
+            <div class="post-inner">
+                <div class="post-title">Software Engineer — Compilers</div>
+                <div class="post-desc">
+                    <b>DreamBig Semiconductor Inc.</b> (acquired by Arm)
+                    <ul>
+                        <li>Worked across the IREE compiler and runtime stacks, lowering MLIR dialects through tiling and fusion passes and extending the HAL runtime for device buffer management and kernel dispatch on custom hardware.</li>
+                        <li>Integrated a custom NPU hardware backend in IREE, implementing MLIR dialects to map YOLO operators onto the NPU ISA, with optimization passes that reduce data movement to run YOLOv8n inference end-to-end.</li>
+                        <li>Applied the TVM compilation pipeline end-to-end: graph rewriting, operator fusion, loop tiling, vectorization and scheduling passes lowering TensorIR to LLVM IR, with runtime integration for FPGA targets.</li>
+                        <li>Implemented graph partitioning to offload supported operators onto an AMD/Xilinx Alveo U200 FPGA via XRT, enabling heterogeneous CPU–FPGA execution of transformer and LLM workloads.</li>
+                        <li>Deployed quantized Llama models on Jetson AGX Thor via TensorRT and vLLM, characterizing decode throughput as memory-bandwidth-bound rather than compute-bound across FP8 and FP4 configurations.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="project-badge project-blue">MLIR</span><span class="project-badge project-blue">LLVM</span><span class="project-badge project-teal">IREE</span><span class="project-badge project-teal">TVM</span><span class="project-badge project-gray">C++</span><span class="project-badge project-gray">Python</span><span class="project-badge project-gray">ONNX</span>
+                    </div>
+                </div>
+                <div class="post-foot"><img src="icons/clock.svg" width="12px" height="12px"/> Mar 2025 – Present · Islamabad, Pakistan</div>
+            </div>
+        </article>
+
+        <article class="post-block section-card">
+            <div class="post-inner">
+                <div class="post-title">Software Engineer</div>
+                <div class="post-desc">
+                    <b>Secure Tech Cards Private Limited</b>
+                    <ul>
+                        <li>Developed a Python library for secure data generation in smart card personalization compliant with ISO 7816 APDU standards, with comprehensive logging and validation for GSMA-certified production sites.</li>
+                        <li>Built a multi-threaded, scalable system for real-time sensor monitoring and distributed updates to a central server, supporting concurrent anomaly detection with sub-second latency.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="project-badge project-gray">Python</span><span class="project-badge project-gray">C++</span><span class="project-badge project-gray">PyQt6</span><span class="project-badge project-gray">FastAPI</span><span class="project-badge project-gray">Docker</span>
+                    </div>
+                </div>
+                <div class="post-foot"><img src="icons/clock.svg" width="12px" height="12px"/> Apr 2023 – Mar 2025 · Islamabad, Pakistan</div>
+            </div>
+        </article>
+
+        <article class="post-block section-card">
+            <div class="post-inner">
+                <div class="post-title">Software Design Engineer</div>
+                <div class="post-desc">
+                    <b>Nextek Service</b>
+                    <ul>
+                        <li>Developed a desktop application for medical image segmentation using ONNX for optimized inference, contributing to training, evaluation and DICOM-based visualization.</li>
+                        <li>Created a multithreaded desktop application for real-time data processing from an FPGA over Ethernet, cutting data latency by 40% for critical defense operations.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="project-badge project-gray">Python</span><span class="project-badge project-gray">C++</span><span class="project-badge project-gray">Qt</span><span class="project-badge project-gray">MFC</span><span class="project-badge project-gray">ONNX</span><span class="project-badge project-gray">PyTorch</span>
+                    </div>
+                </div>
+                <div class="post-foot"><img src="icons/clock.svg" width="12px" height="12px"/> Aug 2021 – Apr 2023 · Islamabad, Pakistan</div>
+            </div>
+        </article>
+
+        <h1 id="projects">Projects</h1>
+
+        <article class="post-block section-card latest-post-theme">
+            <div class="post-inner">
+                <div class="post-title">Hexir — Heterogeneous MLIR Compiler for Neural Networks</div>
+                <div class="post-desc">
+                    An MLIR compiler with two custom dialects: a graph level of neural-network operators on tensors, and a kernel level
+                    where each loop carries its own schedule in the IR. A partitioning pass assigns each operator to CPU or CUDA and propagates
+                    that placement through every lowering (linalg → bufferization → SCF → LLVM IR on the host; GPU → NVVM → CUBIN on the device).
+                    The output runs on a standalone C99 runtime that links no MLIR or LLVM. A complete pipeline in about 5k lines.
+                    <div class="tags"><span class="project-badge project-blue">MLIR</span><span class="project-badge project-blue">LLVM</span><span class="project-badge project-purple">CUDA</span><span class="project-badge project-gray">C++</span></div>
+                </div>
+                <div class="post-foot">
+                    <a href="https://github.com/hamzaqureshi5/hexir">GitHub →</a> ·
+                    <a href="https://hamzaqureshi5.github.io/hexir/">Documentation →</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="post-block section-card latest-post-theme">
+            <div class="post-inner">
+                <div class="post-title">MLIR Dialect for Torch Operator Lowering</div>
+                <div class="post-desc">
+                    A custom MLIR dialect for Torch operators, lowered through <code>linalg</code> and <code>affine</code> to LLVM IR with optimization passes.
+                    Supports ORC JIT execution and GPU/CPU dialect lowering.
+                    <div class="tags"><span class="project-badge project-blue">MLIR</span><span class="project-badge project-blue">Linalg</span><span class="project-badge project-blue">LLVM</span></div>
+                </div>
+                <div class="post-foot"><a href="https://github.com/hamzaqureshi5">View on GitHub →</a></div>
+            </div>
+        </article>
+
+        <article class="post-block section-card latest-post-theme">
+            <div class="post-inner">
+                <div class="post-title">NPU Simulator — Custom ISA &amp; LLVM Backend</div>
+                <div class="post-desc">
+                    A C functional model of a custom NPU (32-bit ISA, vector and tensor cores, two-tier DRAM/SRAM hierarchy) plus an LLVM backend,
+                    enabling pre-silicon validation of compiler-generated code.
+                    <div class="tags"><span class="project-badge project-blue">LLVM</span><span class="project-badge project-blue">MLIR</span><span class="project-badge project-gray">C</span></div>
+                </div>
+                <div class="post-foot"><a href="https://github.com/hamzaqureshi5">View on GitHub →</a></div>
+            </div>
+        </article>
+
+        <article class="post-block section-card">
+            <div class="post-inner">
+                <div class="post-title">More Personal Projects</div>
+                <ul class="oss-list">
+                    <li><strong><a href="https://github.com/hamzaqureshi5/Strata3D" style="text-decoration:none;">Strata3D</a></strong> · Desktop app (C++17, Qt 6, VTK) that segments CT/CBCT DICOM series and exports bone, teeth and nerve canals as STL meshes.</li>
+                    <li><strong><a href="https://github.com/hamzaqureshi5/native-smart-card-os" style="text-decoration:none;">Smart Card OS</a></strong> · A smart-card operating system in C with a hardware simulator and an ARM Cortex-M3 target: ISO 7816-4 APDU dispatch, a persistent filesystem and a mask-ROM boot loader.</li>
+                    <li><strong><a href="https://github.com/hamzaqureshi5/openvla-jetson" style="text-decoration:none;">OpenVLA on Jetson</a></strong> · Deployment and inference of the OpenVLA vision-language-action model on NVIDIA Jetson AGX Thor, generating robot actions from images and text.</li>
+                    <li><strong><a href="https://github.com/hamzaqureshi5/cxx_py_bridge" style="text-decoration:none;">cxx_py_bridge</a></strong> · A lightweight macro-based FFI framework exposing C++ functions to Python via pybind11.</li>
+                    <li><strong><a href="https://github.com/hamzaqureshi5/smart-card-programmer" style="text-decoration:none;">Smart Card Programmer</a></strong> · An ISO 7816 compatible smart card programmer in Python.</li>
+                </ul>
+            </div>
+        </article>
+
+        <h1 id="open-source">Open Source</h1>
         <div id="index-oss-container"></div>
-
-        <h1>Latest Posts</h1>
-        <div id="latest-posts-container"></div>
-
-        <!--
-        <p style="text-align: center; margin-top: 1rem;"><b>Eter Programming Language Series</b></p>
-        <div id="eter-posts-container"></div>
-        -->
-
-        <h1>Scientific Publications</h1>
-        <div id="index-publications-container"></div>
-
-        <h1>Preprints</h1>
-        <div id="index-preprints-container"></div>
 
     </main>
 
@@ -148,16 +183,8 @@
     <script src="scripts/toggle-theme.js"></script>
     <script src="scripts/load-header.js"></script>
     <script src="scripts/load-footer.js"></script>
-    <script src="scripts/load-cits.js"></script>
-    <script src="scripts/load-bib.js"></script>
-    <script src="scripts/posts-data.js"></script>
-    <script src="scripts/load-posts-index.js"></script>
-    <script src="scripts/research-data.js"></script>
-    <script src="scripts/load-research-index.js"></script>
+    <script src="scripts/oss-data.js"></script>
     <script src="scripts/load-opensource-page.js"></script>
-    <script src="scripts/prism.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.2/p5.js"></script>
 </body>
 
 </html>
