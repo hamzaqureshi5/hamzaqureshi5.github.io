@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function() {
         <a href="mailto:hamza7771.861@gmail.com" title="Email"><img src="[FOLDER]/icons/gmail.svg" width=40px height=40px alt="Email"></a>
         <a href="#" data-copy="hamzaqureshi5" title="Discord: hamzaqureshi5 (click to copy)"><img src="[FOLDER]/icons/discord.svg" width=40px height=40px alt="Discord"></a>
         </div>
+        <div class="footer-note">&copy; ${new Date().getFullYear()} Hamza Qureshi</div>
         </footer>
     `.replaceAll("[FOLDER]",folder);
 
