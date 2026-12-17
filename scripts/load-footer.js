@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function() {
         <a href="https://www.linkedin.com/in/hamzaqureshi5/" title="LinkedIn"><img src="[FOLDER]/icons/linkedin.svg" width=40px height=40px alt="LinkedIn"></a>
         <a href="mailto:hamza7771.861@gmail.com" title="Email"><img src="[FOLDER]/icons/gmail.svg" width=40px height=40px alt="Email"></a>
         </div>
+        <div class="footer-note">&copy; ${new Date().getFullYear()} Hamza Qureshi</div>
         </footer>
     `.replaceAll("[FOLDER]",folder);
 
